@@ -1,4 +1,5 @@
-﻿using Model.Entities;
+﻿using Model.DTOs;
+using Model.Entities;
 
 namespace Services.Interfaces;
 
@@ -23,13 +24,18 @@ public interface IGroupService
     Task<IReadOnlyList<Group>> GetGroupsByCourseAsync(Guid courseId, CancellationToken ct = default);
 
     /// <summary>
-    /// Updates group name
+    /// Creates group
+    /// </summary>
+    Task<Group> CreateGroupAsync(string name, Guid courseId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Updates group
     /// </summary>
     Task<bool> UpdateGroupAsync(Guid id, string name, CancellationToken ct = default);
 
     /// <summary>
     /// Deletes a group if it has no students
     /// </summary>
-    /// <returns>True if deleted, false if group not found or has students</returns>
-    Task<bool> DeleteGroupAsync(Guid id, CancellationToken ct = default);
+    /// <returns>A <see cref="DeleteResult"/> indicating success or error details</returns>
+    Task<DeleteResult> DeleteGroupAsync(Guid id, CancellationToken ct = default);
 }

@@ -10,5 +10,4 @@ public class Course
     public required string Description { get; set; }
 
     public ICollection<Group> Groups { get; set; } = [];
-
 }

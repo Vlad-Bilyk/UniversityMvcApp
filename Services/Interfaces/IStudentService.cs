@@ -1,7 +1,11 @@
-﻿using Model.Entities;
+﻿using Model.DTOs;
+using Model.Entities;
 
 namespace Services.Interfaces;
 
+/// <summary>
+/// Service for student operations
+/// </summary>
 public interface IStudentService
 {
     /// <summary>
@@ -20,6 +24,11 @@ public interface IStudentService
     Task<IReadOnlyList<Student>> GetStudentsByGroupAsync(Guid groupId, CancellationToken ct = default);
 
     /// <summary>
+    /// Creates student
+    /// </summary>
+    Task<Student> CreateStudentAsync(string firstName, string lastName, Guid groupId, CancellationToken ct = default);
+
+    /// <summary>
     /// Updates student information
     /// </summary>
     Task<bool> UpdateStudentAsync(Guid id, string firstName, string lastName, CancellationToken ct = default);
@@ -27,5 +36,6 @@ public interface IStudentService
     /// <summary>
     /// Deletes a student
     /// </summary>
-    Task<bool> DeleteStudentAsync(Guid id, CancellationToken ct = default);
+    /// <returns>A <see cref="DeleteResult"/> indicating success or error details</returns>
+    Task<DeleteResult> DeleteStudentAsync(Guid id, CancellationToken ct = default);
 }

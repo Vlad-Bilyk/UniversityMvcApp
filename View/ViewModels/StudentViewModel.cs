@@ -8,11 +8,11 @@ public class StudentViewModel
     public Guid Id { get; set; }
 
     [Required(ErrorMessage = "First name is required")]
-    [StringLength(50, MinimumLength = 2, ErrorMessage = "First name must be between 2 and 50 characters")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "First name must be between 2 and 100 characters")]
     public string FirstName { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Last name is required")]
-    [StringLength(50, MinimumLength = 2, ErrorMessage = "Last name must be between 2 and 50 characters")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "Last name must be between 2 and 100 characters")]
     public string LastName { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Group is required")]

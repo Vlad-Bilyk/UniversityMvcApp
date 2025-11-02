@@ -1,4 +1,5 @@
-﻿using Model.Entities;
+﻿using Model.DTOs;
+using Model.Entities;
 
 namespace Services.Interfaces;
 
@@ -16,4 +17,20 @@ public interface ICourseService
     /// Gets all courses
     /// </summary>
     Task<IReadOnlyList<Course>> GetAllCoursesAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// Creates course
+    /// </summary>
+    Task<Course> CreateCourseAsync(CourseUpsertDto upsertDto, CancellationToken ct = default);
+
+    /// <summary>
+    /// Updates course
+    /// </summary>
+    Task<bool> UpdateCourseAsync(Guid id, CourseUpsertDto upsertDto, CancellationToken ct = default);
+
+    /// <summary>
+    /// Deletes a course if it has no groups
+    /// </summary>
+    /// <returns>A <see cref="DeleteResult"/> indicating success or error details</returns>
+    Task<DeleteResult> DeleteCourseAsync(Guid id, CancellationToken ct = default);
 }

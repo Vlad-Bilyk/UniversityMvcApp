@@ -1,4 +1,5 @@
-﻿using Model.Entities;
+﻿using Model.DTOs;
+using Model.Entities;
 using Services.Interfaces;
 using Services.Interfaces.Repository;
 
@@ -34,6 +35,36 @@ public class StudentService : IStudentService
     }
 
     /// <inheritdoc/>
+    public async Task<Student> CreateStudentAsync(string firstName, string lastName, Guid groupId, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(firstName))
+        {
+            throw new ArgumentException("First name is required", nameof(firstName));
+        }
+
+        if (string.IsNullOrWhiteSpace(lastName))
+        {
+            throw new ArgumentException("Last name is required", nameof(lastName));
+        }
+
+        _ = await _unitOfWork.Groups.GetByIdAsync(groupId, ct)
+            ?? throw new ArgumentException("Group not found", nameof(groupId));
+
+        var student = new Student
+        {
+            StudentId = Guid.NewGuid(),
+            FirstName = firstName.Trim(),
+            LastName = lastName.Trim(),
+            GroupId = groupId
+        };
+
+        await _unitOfWork.Students.AddAsync(student, ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+
+        return student;
+    }
+
+    /// <inheritdoc/>
     public async Task<bool> UpdateStudentAsync(Guid id, string firstName, string lastName, CancellationToken ct = default)
     {
         if (string.IsNullOrEmpty(firstName) || string.IsNullOrEmpty(lastName))
@@ -56,17 +87,17 @@ public class StudentService : IStudentService
     }
 
     /// <inheritdoc/>
-    public async Task<bool> DeleteStudentAsync(Guid id, CancellationToken ct = default)
+    public async Task<DeleteResult> DeleteStudentAsync(Guid id, CancellationToken ct = default)
     {
         var student = await _unitOfWork.Students.GetByIdAsync(id, ct);
         if (student is null)
         {
-            return false;
+            return new(false, "Student not found");
         }
 
         _unitOfWork.Students.Delete(student);
         await _unitOfWork.SaveChangesAsync(ct);
 
-        return true;
+        return new(true, null);
     }
 }

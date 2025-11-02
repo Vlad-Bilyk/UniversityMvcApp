@@ -1,4 +1,5 @@
-﻿using Model.Entities;
+﻿using Model.DTOs;
+using Model.Entities;
 using Services.Interfaces;
 using Services.Interfaces.Repository;
 
@@ -35,6 +36,30 @@ public class GroupService : IGroupService
     }
 
     /// <inheritdoc/>
+    public async Task<Group> CreateGroupAsync(string name, Guid courseId, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Group name is required", nameof(name));
+        }
+
+        _ = await _unitOfWork.Courses.GetByIdAsync(courseId, ct)
+            ?? throw new ArgumentException("Course not found", nameof(courseId));
+
+        var group = new Group
+        {
+            GroupId = Guid.NewGuid(),
+            Name = name.Trim(),
+            CourseId = courseId,
+        };
+
+        await _unitOfWork.Groups.AddAsync(group, ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+
+        return group;
+    }
+
+    /// <inheritdoc/>
     public async Task<bool> UpdateGroupAsync(Guid id, string name, CancellationToken ct = default)
     {
         if (string.IsNullOrEmpty(name))
@@ -56,22 +81,22 @@ public class GroupService : IGroupService
     }
 
     /// <inheritdoc/>
-    public async Task<bool> DeleteGroupAsync(Guid id, CancellationToken ct = default)
+    public async Task<DeleteResult> DeleteGroupAsync(Guid id, CancellationToken ct = default)
     {
         var group = await _unitOfWork.Groups.GetGroupWithStudentsAsync(id, ct);
         if (group is null)
         {
-            return false;
+            return new(false, "Group not found");
         }
 
         if (group.Students.Count > 0)
         {
-            return false;
+            return new(false, "Cannot delete group with groups. Please remove all related students first.");
         }
 
         _unitOfWork.Groups.Delete(group);
         await _unitOfWork.SaveChangesAsync(ct);
 
-        return true;
+        return new(true, null);
     }
 }
