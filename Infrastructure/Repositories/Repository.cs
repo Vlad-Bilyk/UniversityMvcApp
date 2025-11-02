@@ -11,40 +11,42 @@ namespace Infrastructure.Repositories;
 public class Repository<T> : IRepository<T> where T : class
 {
     protected readonly AppDbContext _db;
+    protected readonly DbSet<T> _dbSet;
 
     /// <inheritdoc/>
     public Repository(AppDbContext db)
     {
         _db = db ?? throw new ArgumentNullException(nameof(db));
+        _dbSet = db.Set<T>();
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<T>> GetAllAsync()
+    public virtual async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct = default)
     {
-        return await _db.Set<T>().AsNoTracking().ToListAsync();
+        return await _dbSet.AsNoTracking().ToListAsync(ct);
     }
 
     /// <inheritdoc/>
-    public async Task<T?> GetByIdAsync(Guid id)
+    public virtual async Task<T?> GetByIdAsync(Guid id, CancellationToken ct = default)
     {
-        return await _db.Set<T>().FindAsync(id);
+        return await _dbSet.FindAsync([id], ct);
     }
 
     /// <inheritdoc/>
-    public async Task AddAsync(T entity)
+    public virtual async Task AddAsync(T entity, CancellationToken ct = default)
     {
-        await _db.Set<T>().AddAsync(entity);
+        await _dbSet.AddAsync(entity, ct);
     }
 
     /// <inheritdoc/>
-    public void Update(T entity)
+    public virtual void Update(T entity)
     {
-        _db.Set<T>().Update(entity);
+        _dbSet.Update(entity);
     }
 
     /// <inheritdoc/>
-    public void Delete(T entity)
+    public virtual void Delete(T entity)
     {
-        _db.Set<T>().Remove(entity);
+        _dbSet.Remove(entity);
     }
 }

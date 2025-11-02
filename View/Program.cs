@@ -2,6 +2,7 @@ using Infrastructure.Data;
 using Infrastructure.Data.Seed;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Services;
 using Services.Interfaces;
 using Services.Interfaces.Repository;
 
@@ -18,7 +19,12 @@ builder.Services.AddTransient<IDbSeeder, DbSeeder>();
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<IGroupRepository, GroupRepository>();
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddScoped<IGroupService, GroupService>();
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 var app = builder.Build();
 
