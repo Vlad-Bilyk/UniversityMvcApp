@@ -1,0 +1,94 @@
+﻿@model List<GroupViewModel>
+
+@{
+    ViewData["Title"] = "Groups";
+    var courseId = ViewBag.SelectedCourseId as Guid?;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Courses" asp-action="Index">Courses</a>
+            </li>
+            <li class="breadcrumb-item active">Groups</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Groups</h1>
+        <a asp-action="Create" asp-route-courseId="@courseId" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create New Group
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Group Name</th>
+                        <th>Course</th>
+                        <th>Students</th>
+                        <th style="width: 220px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var group in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@group.Name</strong>
+                            </td>
+                            <td>@group.CourseName</td>
+                            <td>@group.StudentCount students</td>
+                            <td>
+                                <div class="btn-group" details="group">
+                                    <a asp-controller="Students" asp-action="Index" asp-route-groupId="@group.Id"
+                                       class="btn btn-sm btn-outline-info" title="View Students">
+                                        <i class="bi bi-people"></i> Students
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@group.Id"
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="Delete" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@group.Id" />
+                                        <input type="hidden" name="courseId" value="@group.CourseId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Are you sure you want to delete this group?');"
+                                                title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No groups available. Click "Create New Group" to add one.
+        </div>
+    }
+</div>

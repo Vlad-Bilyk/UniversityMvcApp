@@ -1,24 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace View.Controllers
+namespace View.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    public HomeController()
     {
-        private readonly ILogger<HomeController> _logger;
+    }
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
-
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+    public IActionResult Index()
+    {
+        return RedirectToAction("Index", "Courses");
     }
 }
