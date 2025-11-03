@@ -13,6 +13,7 @@ public class GroupService : IGroupService
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly ILogger<GroupService> _logger;
+
     public GroupService(IUnitOfWork unitOfWork, ILogger<GroupService> logger)
     {
         _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
@@ -138,7 +139,7 @@ public class GroupService : IGroupService
         {
             _logger.LogWarning("DeleteGroupAsync: Cannot delete group {GroupId} because it has {StudentCount} students",
                 id, group.Students.Count);
-            return new(false, "Cannot delete group with groups. Please remove all related students first.");
+            return new(false, "Cannot delete group with students. Please remove all related students first.");
         }
 
         try

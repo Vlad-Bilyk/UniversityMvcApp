@@ -1,7 +1,7 @@
 ﻿namespace Services.Interfaces.Repository;
 
 /// <summary>
-/// 
+/// Defines a unit of work that coordinates the work of multiple repositories.
 /// </summary>
 public interface IUnitOfWork
 {

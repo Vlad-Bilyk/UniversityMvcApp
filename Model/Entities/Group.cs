@@ -6,7 +6,7 @@ public class Group
 
     public Guid GroupId { get; set; }
     public Guid CourseId { get; set; }
-    public required string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
 
     public Course Course { get; set; } = null!;
     public ICollection<Student> Students { get; set; } = [];

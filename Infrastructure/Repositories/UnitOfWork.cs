@@ -3,6 +3,9 @@ using Services.Interfaces.Repository;
 
 namespace Infrastructure.Repositories;
 
+/// <summary>
+/// Implementation of Unit of Work
+/// </summary>
 public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _db;
@@ -19,6 +22,7 @@ public class UnitOfWork : IUnitOfWork
         Students = studentRepository ?? throw new ArgumentNullException(nameof(studentRepository));
     }
 
+    /// <inheritdoc/>
     public async Task<int> SaveChangesAsync(CancellationToken ct = default)
     {
         return await _db.SaveChangesAsync(ct);
