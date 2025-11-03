@@ -19,9 +19,9 @@ public class StudentsController : Controller
 
     public async Task<IActionResult> Index(Guid? groupId, CancellationToken ct)
     {
-        var students = groupId.HasValue
-            ? await _studentService.GetStudentsByGroupAsync(groupId.Value, ct)
-            : await _studentService.GetAllStudentsAsync(ct);
+        var students = !groupId.HasValue
+            ? await _studentService.GetAllStudentsAsync(ct)
+            : await _studentService.GetStudentsByGroupAsync(groupId.Value, ct);
 
         var viewModels = students.ToViewModels().ToList();
 

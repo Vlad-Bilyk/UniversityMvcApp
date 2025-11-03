@@ -32,18 +32,13 @@
                         <input type="hidden" asp-for="GroupId" />
 
                         <div class="mb-3">
-                            <label class="form-label">Group</label>
-                            <input type="text" class="form-control" value="@Model.GroupName" disabled />
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="FirstName" class="form-label"></label>
+                            <label asp-for="FirstName" class="form-label">First Name</label>
                             <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
                             <span asp-validation-for="FirstName" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="LastName" class="form-label"></label>
+                            <label asp-for="LastName" class="form-label">Last Name</label>
                             <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
                             <span asp-validation-for="LastName" class="text-danger"></span>
                         </div>

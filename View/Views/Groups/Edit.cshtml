@@ -29,11 +29,6 @@
                         <input type="hidden" asp-for="CourseId" />
 
                         <div class="mb-3">
-                            <label class="form-label">Course</label>
-                            <input type="text" class="form-control" value="@Model.CourseName" disabled />
-                        </div>
-
-                        <div class="mb-3">
                             <label asp-for="Name" class="form-label"></label>
                             <input asp-for="Name" class="form-control" placeholder="Enter group name" />
                             <span asp-validation-for="Name" class="text-danger"></span>
