@@ -1,0 +1,93 @@
+﻿@model List<StudentViewModel>
+
+@{
+    ViewData["Title"] = "Students";
+    var groupId = ViewBag.SelectedGroupId as Guid?;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Courses" asp-action="Index">Courses</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Groups" asp-action="Index">Groups</a>
+            </li>
+            <li class="breadcrumb-item active">Students</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Students</h1>
+        <a asp-action="Create" asp-route-groupId="@groupId" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create New Student
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Group</th>
+                        <th>Course</th>
+                        <th style="width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>@student.FirstName</td>
+                            <td>@student.LastName</td>
+                            <td>@student.GroupName</td>
+                            <td>@student.CourseName</td>
+                            <td>
+                                <div class="btn-group" details="group">
+                                    <a asp-action="Edit" asp-route-id="@student.Id"
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="Delete" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@student.Id" />
+                                        <input type="hidden" name="groupId" value="@student.GroupId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Are you sure you want to delete this student?');"
+                                                title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No students available. Click "Create New Student" to add one.
+        </div>
+    }
+</div>
